@@ -1,0 +1,314 @@
+/* =====================================================================
+   FinançasPro: identidade visual "livro-caixa"
+   Base: Bootstrap 5. Aqui ficam só os tokens e os ajustes por cima dele.
+   ===================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+    /* Neutros (grafite claro): fundos, bordas e textos */
+    --fundo:        #fafafa;
+    --cartao:       #ffffff;
+    --elevado:      #f4f4f5;
+    --linha:        rgba(23, 23, 23, 0.08);
+    --linha-forte:  rgba(23, 23, 23, 0.14);
+    --texto:        #171717;
+    --texto-2:      #525252;
+    --texto-3:      #737373;
+
+    /* Acento único: verde de cédula (tinta do livro-caixa) */
+    --acento:       #1f6b4f;
+    --acento-escuro:#18563f;
+    --acento-fundo: #eef5f1;
+
+    /* Semânticas, só com significado */
+    --perigo:       #b42318;
+    --perigo-fundo: #fdf3f2;
+    --aviso:        #8a5a0b;
+
+    --fonte:      "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --fonte-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+    --raio-sm: 6px;
+    --raio:    8px;
+    --raio-lg: 12px;
+
+    --sombra:  0 1px 2px rgba(0, 0, 0, 0.05);
+    --curva:   cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Repassa os tokens para as variáveis do Bootstrap */
+    --bs-body-font-family: var(--fonte);
+    --bs-body-font-size: 0.9375rem;      /* 15px */
+    --bs-body-line-height: 1.47;
+    --bs-body-color: var(--texto);
+    --bs-body-bg: var(--fundo);
+    --bs-emphasis-color: var(--texto);
+    --bs-secondary-color: var(--texto-2);
+    --bs-tertiary-color: var(--texto-3);
+    --bs-border-color: var(--linha);
+    --bs-border-radius: var(--raio);
+    --bs-border-radius-sm: var(--raio-sm);
+    --bs-border-radius-lg: var(--raio-lg);
+    --bs-link-color: var(--acento);
+    --bs-link-color-rgb: 31, 107, 79;
+    --bs-link-hover-color: var(--acento-escuro);
+    --bs-link-hover-color-rgb: 24, 86, 63;
+    --bs-focus-ring-color: rgba(31, 107, 79, 0.25);
+    --bs-heading-color: var(--texto);
+}
+
+body { -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 500; }
+.text-muted, .form-text { color: var(--texto-3) !important; }
+.small, small { font-size: 0.8125rem; }   /* 13px */
+
+/* Valores e datas: mono com algarismos tabulares, como num livro-caixa */
+.mono { font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+.num  { font-variant-numeric: tabular-nums; }
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+    background: var(--cartao);
+    border-bottom: 1px solid var(--linha);
+}
+.topo .navbar { min-height: 56px; padding: 0; }
+.topo .navbar-brand {
+    font-size: 17px; font-weight: 600; color: var(--texto);
+    display: flex; align-items: center; gap: 8px; margin-right: 32px;
+}
+.marca {
+    width: 24px; height: 24px; border-radius: var(--raio-sm);
+    background: var(--acento); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--fonte-mono); font-size: 13px; font-weight: 500;
+}
+.topo .nav-link {
+    font-size: 14px; color: var(--texto-2);
+    padding: 18px 0 !important; margin-right: 24px;
+    border-bottom: 2px solid transparent;
+    transition: color 150ms var(--curva), border-color 150ms var(--curva);
+}
+.topo .nav-link:hover { color: var(--texto); }
+.topo .nav-link.ativo { color: var(--texto); border-bottom-color: var(--acento); }
+.topo .usuario {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--texto); text-decoration: none; font-size: 14px;
+    padding: 4px 8px; border-radius: var(--raio);
+    transition: background-color 150ms var(--curva);
+}
+.topo .usuario:hover { background: var(--elevado); }
+.topo .usuario .nivel { color: var(--texto-3); font-size: 13px; }
+.topo .sair { font-size: 14px; color: var(--texto-2); text-decoration: none; margin-left: 16px; }
+.topo .sair:hover { color: var(--texto); }
+.topo .navbar-toggler { border: 1px solid var(--linha-forte); padding: 4px 8px; }
+.topo .navbar-toggler:focus { box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
+
+/* Avatar: foto ou iniciais */
+.avatar {
+    width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none;
+    background: var(--elevado); color: var(--texto-2);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; border: 1px solid var(--linha);
+}
+.avatar-lg { width: 72px; height: 72px; font-size: 22px; }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    border-top: 1px solid var(--linha);
+    color: var(--texto-3); font-size: 12px; padding: 20px 0;
+}
+
+/* ---------- Títulos de página ---------- */
+.cabecalho-pagina { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.cabecalho-pagina h1 { font-size: 28px; line-height: 1.15; margin: 0; }
+.cabecalho-pagina .sub { color: var(--texto-2); font-size: 14px; margin-top: 4px; }
+
+/* ---------- Cartões ---------- */
+.card { border: 1px solid var(--linha); border-radius: var(--raio-lg); box-shadow: var(--sombra); background: var(--cartao); }
+.shadow-sm { box-shadow: var(--sombra) !important; }
+.card-body { padding: 20px; }
+
+/* Números do painel e relatórios */
+.cifra-rotulo { color: var(--texto-2); font-size: 13px; }
+.cifra { font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; font-size: 28px; line-height: 1.1; font-weight: 500; margin-top: 8px; }
+.cifra-meta { color: var(--texto-3); font-size: 13px; margin-top: 8px; }
+
+/* Momento do painel: o fechamento do mês, como uma página de livro-caixa */
+.livro { padding: 24px; }
+.livro .titulo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+.livro .titulo h2 { font-size: 16px; margin: 0; }
+.livro .linha-livro {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 12px 0; border-bottom: 1px dashed var(--linha-forte); font-size: 15px;
+}
+.livro .linha-livro .mono { font-size: 16px; }
+.livro .total { border-bottom: 0; border-top: 2px solid var(--texto); margin-top: 4px; padding-top: 16px; }
+.livro .total .mono { font-size: 40px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+
+/* ---------- Carimbo de situação (assinatura do sistema) ---------- */
+.carimbo {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--fonte-mono); font-size: 12px; line-height: 16px;
+    padding: 1px 6px; border: 1px solid currentColor; border-radius: 4px;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.carimbo-pago     { color: var(--acento); }
+.carimbo-vencido  { color: var(--perigo); background: var(--perigo-fundo); }
+.carimbo-pendente { color: var(--aviso); }
+
+/* Ponto de status (ativo/inativo) */
+.ponto { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--texto-2); }
+.ponto::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--texto-3); }
+.ponto-ok::before { background: var(--acento); }
+
+/* Valores de lançamento: entrada em verde, saída na cor do texto */
+.v-receita { color: var(--acento); }
+.v-despesa { color: var(--texto); }
+.v-negativo, .table .v-negativo { color: var(--perigo) !important; }
+
+/* ---------- Botões ---------- */
+.btn {
+    --bs-btn-font-size: 14px; --bs-btn-font-weight: 500;
+    --bs-btn-padding-y: 8px; --bs-btn-padding-x: 16px;
+    --bs-btn-border-radius: var(--raio);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: color 150ms var(--curva), background-color 150ms var(--curva), border-color 150ms var(--curva), transform 120ms var(--curva);
+}
+.btn:active { transform: scale(0.98); }
+.btn-success {
+    --bs-btn-bg: var(--acento); --bs-btn-border-color: var(--acento); --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--acento-escuro); --bs-btn-hover-border-color: var(--acento-escuro); --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--acento-escuro); --bs-btn-active-border-color: var(--acento-escuro);
+    --bs-btn-focus-shadow-rgb: 31, 107, 79;
+}
+.btn-outline-secondary {
+    --bs-btn-color: var(--texto); --bs-btn-bg: var(--cartao); --bs-btn-border-color: var(--linha-forte);
+    --bs-btn-hover-color: var(--texto); --bs-btn-hover-bg: var(--elevado); --bs-btn-hover-border-color: var(--linha-forte);
+    --bs-btn-active-color: var(--texto); --bs-btn-active-bg: var(--elevado); --bs-btn-active-border-color: var(--linha-forte);
+    --bs-btn-focus-shadow-rgb: 23, 23, 23;
+}
+.btn-sm { --bs-btn-padding-y: 4px; --bs-btn-padding-x: 12px; --bs-btn-font-size: 13px; }
+
+/* Ações das linhas: ícones neutros, sem cor própria */
+.acoes { display: inline-flex; gap: 4px; justify-content: flex-end; }
+.btn-acao {
+    width: 32px; height: 32px; padding: 0; border: 0; background: transparent;
+    color: var(--texto-3); border-radius: var(--raio-sm);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+    transition: color 150ms var(--curva), background-color 150ms var(--curva);
+}
+.btn-acao:hover { background: var(--elevado); color: var(--texto); }
+.btn-acao.perigo:hover { color: var(--perigo); background: var(--perigo-fundo); }
+.btn-acao.ok:hover { color: var(--acento); background: var(--acento-fundo); }
+.btn-acao:disabled { opacity: 0.4; background: transparent; color: var(--texto-3); }
+.btn-acao:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+
+/* ---------- Tabelas ---------- */
+.table { --bs-table-bg: transparent; --bs-table-hover-bg: var(--elevado); --bs-table-border-color: var(--linha); margin: 0; font-size: 14px; }
+.table > :not(caption) > * > * { padding: 12px 16px; }
+.table thead th {
+    font-weight: 500; font-size: 13px; color: var(--texto-2);
+    background: transparent; border-bottom: 1px solid var(--linha-forte); white-space: nowrap;
+}
+.table thead th a { color: var(--texto-2); text-decoration: none; }
+.table thead th a:hover { color: var(--texto); }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table td.mono { font-size: 14px; }
+.table-light { --bs-table-bg: transparent; }
+.vazio { padding: 40px 16px !important; color: var(--texto-3); text-align: center; }
+
+.miniatura { width: 40px; height: 40px; object-fit: cover; border-radius: var(--raio-sm); border: 1px solid var(--linha); }
+.foto-usuario { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; }
+
+/* ---------- Formulários ---------- */
+.form-label { font-size: 14px; color: var(--texto-2); margin-bottom: 4px; }
+.form-control, .form-select {
+    border-color: var(--linha-forte); border-radius: var(--raio); font-size: 14px;
+    padding: 8px 12px; background-color: var(--cartao);
+    transition: border-color 150ms var(--curva), box-shadow 150ms var(--curva);
+}
+.form-control:focus, .form-select:focus { border-color: var(--acento); box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
+.form-check-input:checked { background-color: var(--acento); border-color: var(--acento); }
+.form-check-input:focus { border-color: var(--acento); box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
+.obrig { color: var(--texto-3); }
+.filtros { padding: 16px; }
+.nota { color: var(--texto-3); font-size: 13px; margin-top: 12px; }
+
+/* ---------- Avisos (mensagens da sessão) ---------- */
+.alert {
+    border: 1px solid var(--linha-forte); border-radius: var(--raio);
+    background: var(--cartao); color: var(--texto); font-size: 14px;
+    padding: 12px 16px; display: flex; align-items: center; gap: 8px; box-shadow: var(--sombra);
+}
+.alert .bi { font-size: 16px; }
+.alert-success .bi { color: var(--acento); }
+.alert-danger  { border-color: rgba(180, 35, 24, 0.3); background: var(--perigo-fundo); }
+.alert-danger .bi { color: var(--perigo); }
+.alert-warning .bi { color: var(--aviso); }
+.alert .btn-close { margin-left: auto; padding: 0; width: 12px; height: 12px; position: static; }
+
+/* ---------- Abas dos relatórios ---------- */
+.abas { display: flex; gap: 24px; border-bottom: 1px solid var(--linha); margin-bottom: 24px; overflow-x: auto; }
+.abas a {
+    padding: 12px 0; color: var(--texto-2); text-decoration: none; font-size: 14px; white-space: nowrap;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color 150ms var(--curva), border-color 150ms var(--curva);
+}
+.abas a:hover { color: var(--texto); }
+.abas a.ativo { color: var(--texto); border-bottom-color: var(--acento); }
+
+/* Barra de participação (relatório por categoria) */
+.barra { height: 6px; background: var(--elevado); border-radius: 3px; overflow: hidden; flex: 1; }
+.barra > span { display: block; height: 100%; border-radius: 3px; background: var(--texto-3); }
+.barra.receita > span { background: var(--acento); }
+
+/* Momento do relatório: fluxo de caixa espelhado (entradas acima, saídas abaixo) */
+.fluxo { padding: 24px; }
+.fluxo .grafico { display: flex; align-items: stretch; gap: 16px; height: 280px; position: relative; }
+.fluxo .mes { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 40px; }
+.fluxo .metade { flex: 1; width: 100%; display: flex; justify-content: center; }
+.fluxo .metade.cima  { align-items: flex-end; }
+.fluxo .metade.baixo { align-items: flex-start; }
+.fluxo .barra-v { width: 60%; max-width: 48px; }
+.fluxo .cima .barra-v  { background: var(--acento); border-radius: 4px 4px 0 0; }
+.fluxo .baixo .barra-v { background: #c9c9cc; border-radius: 0 0 4px 4px; }
+/* O rótulo do mês ocupa 24px embaixo; o eixo fica no meio da área das barras */
+.fluxo .eixo { position: absolute; left: 0; right: 0; top: calc((100% - 24px) / 2); border-top: 1px solid var(--linha-forte); }
+.fluxo .rotulo-mes { font-family: var(--fonte-mono); font-size: 12px; line-height: 16px; height: 16px; color: var(--texto-3); margin-top: 8px; }
+.fluxo .legenda { display: flex; gap: 16px; font-size: 13px; color: var(--texto-2); }
+.fluxo .legenda span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--acento); }
+.fluxo .legenda span.saida::before { background: #c9c9cc; }
+
+/* ---------- Tela de entrada ---------- */
+.entrada { min-height: calc(100vh - 56px - 61px); display: flex; align-items: center; padding: 48px 0; }
+.entrada h1 { font-size: 48px; line-height: 1.08; letter-spacing: -0.02em; font-weight: 500; max-width: 14em; }
+.entrada .sub { font-size: 18px; line-height: 1.55; color: var(--texto-2); max-width: 32rem; margin-top: 16px; }
+.entrada .login-box { max-width: 380px; }
+.previa { margin-top: 40px; max-width: 520px; }
+.previa .table > :not(caption) > * > * { padding: 10px 16px; }
+
+/* ---------- Impressão dos relatórios ---------- */
+@media print {
+    header, footer, .no-print, .btn, form { display: none !important; }
+    main { margin: 0 !important; }
+    .card { box-shadow: none !important; border: 1px solid #ccc !important; }
+    a { color: inherit !important; text-decoration: none !important; }
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 991.98px) {
+    .topo .nav-link { padding: 10px 0 !important; border-bottom: 0; }
+    .topo .nav-link.ativo { color: var(--acento); }
+    .topo .usuario { margin: 8px 0; padding-left: 0; }
+    .topo .sair { margin: 0 0 12px; display: inline-block; }
+}
+@media (max-width: 575.98px) {
+    .entrada h1 { font-size: 36px; }
+    .entrada .sub { font-size: 16px; }
+    .cabecalho-pagina h1 { font-size: 24px; }
+    .livro .total .mono { font-size: 32px; }
+    .fluxo .grafico { gap: 8px; height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

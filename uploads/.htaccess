@@ -1,0 +1,5 @@
+# Segurança: impede que qualquer arquivo PHP enviado nesta pasta seja executado
+<FilesMatch "\.(php|phtml|php\d)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

@@ -1,0 +1,17 @@
+# Imagens enviadas pelos usuários não vão para o repositório.
+# As pastas continuam existindo por causa dos arquivos .gitkeep.
+uploads/comprovantes/*
+uploads/fotos/*
+!uploads/comprovantes/.gitkeep
+!uploads/fotos/.gitkeep
+
+# Arquivos do sistema operacional e de editores
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Arquivos de entrega (Word/PDF) e material de estudo do grupo
+entrega/
+estudo/
